@@ -40,7 +40,7 @@ func ToLevel(l string) (LogLevel, bool) {
 func kvPrint(kv ...any) {
 	for i := 0; i+1 < len(kv); i += 2 {
 		if i%2 != 0 {
-			break // Drop last key if the len(kv) is odd
+			break
 		}
 
 		print(" ")

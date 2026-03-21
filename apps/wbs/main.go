@@ -65,7 +65,7 @@ func main() {
 	// 	defer i2cClose()
 	// }
 
-	// We can do this if we need to get a single bus ot of that map
+	// // We can do this if we need to get a single bus ot of that map
 	// hkI2C_0, ok := i2cConnections["i2c0"]
 	// if !ok {
 	// 	println("[ERROR] Missing I2C bus configuration;", "name", "i2c0")

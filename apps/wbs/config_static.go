@@ -3,6 +3,8 @@ package main
 import (
 	"machine"
 	hconfig "wbs/internal/config"
+	hi2c "wbs/internal/hal/i2c"
+	hspi "wbs/internal/hal/spi"
 
 	"github.com/Regeneric/iot-drivers/libs/sgp30"
 	"github.com/Regeneric/iot-drivers/libs/sx126x"
@@ -22,30 +24,34 @@ var staticConfig = hconfig.Config{
 		Username:          "-",
 		Password:          "-",
 	},
-	SPI: hconfig.SPI{
+	SPI: hspi.Config{
 		Enable: true,
-		Devices: map[string]hconfig.SPIDevice{
+		Devices: map[string]*hspi.Device{
 			"spi1": {
-				Enable:      true,
-				Name:        "1",
-				Speed:       2000000,
-				Mode:        0,
-				BitsPerWord: 8,
+				Enable:   true,
+				Name:     "spi1",
+				Speed:    2000000,
+				Mode:     0,
+				LSBFirst: false,
 			},
 		},
 	},
-	I2C: hconfig.I2C{
+	I2C: hi2c.Config{
 		Enable: true,
-		Devices: map[string]hconfig.I2CDevice{
+		Devices: map[string]*hi2c.Device{
 			"i2c0": {
 				Enable: true,
-				Name:   "PRIMARY",
+				Name:   "i2c0",
 				Speed:  400 * machine.KHz,
 			},
 			"i2c1": {
-				Enable: true,
-				Name:   "SECONDARY",
+				Enable: false,
+				Name:   "i2c1",
 				Speed:  400 * machine.KHz,
+				Pins: &hi2c.Pins{
+					SCL: machine.GP27,
+					SDA: machine.GP26,
+				},
 			},
 		},
 	},

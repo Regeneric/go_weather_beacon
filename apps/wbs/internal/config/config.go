@@ -2,6 +2,9 @@ package hconfig
 
 import (
 	// "github.com/Regeneric/iot-drivers/libs/e24lc01b"
+	hi2c "wbs/internal/hal/i2c"
+	hspi "wbs/internal/hal/spi"
+
 	"github.com/Regeneric/iot-drivers/libs/sgp30"
 	"github.com/Regeneric/iot-drivers/libs/sx126x"
 )
@@ -9,8 +12,8 @@ import (
 type Config struct {
 	Logging Logging
 	MQTT    MQTT
-	SPI     SPI
-	I2C     I2C
+	SPI     hspi.Config
+	I2C     hi2c.Config
 	UART    UART
 	OneWire OneWire
 	// SX126X  sx126x.Config
@@ -75,16 +78,16 @@ type SPIDevice struct {
 // ************************************************************************
 // = I2C ===
 // ------------------------------------------------------------------------
-type I2C struct {
-	Enable  bool
-	Devices map[string]I2CDevice
-}
+// type I2C struct {
+// 	Enable  bool
+// 	Devices map[string]I2CDevice
+// }
 
-type I2CDevice struct {
-	Enable bool
-	Name   string
-	Speed  uint32
-}
+// type I2CDevice struct {
+// 	Enable bool
+// 	Name   string
+// 	Speed  uint32
+// }
 
 // ------------------------------------------------------------------------
 
